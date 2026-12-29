@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding red flags in 1.08 million government contracts | Danni Dwicahyo</title>
+<meta name="description" content="How I checked 1.08 million Indonesian government contracts for five warning signs, and tested whether the signs mean anything.">
+<meta property="og:title" content="Finding red flags in 1.08 million government contracts">
+<meta property="og:description" content="Five warning signs, 1.08 million Indonesian contracts, and a test of whether the signs mean anything.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://dannid2312.github.io/assets/preview.png">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="../">Danni Dwicahyo</a>
+  <nav aria-label="Main"><a href="../#projects">All projects</a></nav>
+</header>
+
+<main class="wrap"><article class="article">
+  <h1>Finding red flags in 1.08&nbsp;million government contracts</h1>
+  <p class="lead">Auditors can't read a million contracts. This project uses open data to suggest which ones to read
+    first, says why, and tests whether its own warning signs mean anything.</p>
+  <div class="links">
+    <a class="button main" href="https://indonesia-tender-red-flags-unxst634zxhbv6qdpylgbu.streamlit.app/">Open the app</a>
+    <a class="button" href="https://github.com/dannid2312/indonesia-tender-red-flags">Code</a>
+  </div>
+
+  <h2>The result</h2>
+  <ul>
+    <li>Out of 1,076,449 contracts, <strong>10,919 (1%) had two or more warning signs</strong>.</li>
+    <li><strong>13% were priced at 99.5% or more of the government's own estimate.</strong> Bidders who compete usually come
+      in lower.</li>
+    <li>Departments with unusual prices in 2014 to 2018 tended to have them again from 2019 onwards.</li>
+  </ul>
+  <p class="note">A warning sign is a reason to ask questions, not evidence of wrongdoing. The app hides supplier names.</p>
+
+  <h2>The five warning signs</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Sign</th><th>Rule</th><th>Contracts</th></tr></thead>
+    <tbody>
+      <tr><td>Price almost equal to the estimate</td><td>At least 99.5% of it</td><td>13.1%</td></tr>
+      <tr><td>Price far below the estimate</td><td>Under 80% of it</td><td>6.7%</td></tr>
+      <tr><td>Several awards to one supplier at once</td><td>At least 4 from one department within 14 days</td><td>2.3%</td></tr>
+      <tr><td>Awarded unusually fast</td><td>Fastest 2% for the same type of purchase and year</td><td>1.2%</td></tr>
+      <tr><td>One supplier dominates</td><td>Over half of a department's spending in a year</td><td>0.1%</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Do the signs mean anything?</h2>
+  <p>There are no audit or court results in the data to check against, so I tested something else. If the signs were just
+    noise, a department with many of them in 2014 to 2018 would be no more likely to have many later. I compared 1,891
+    departments over the two periods, then did the same with signs dealt out at random. A score of 0 means no link and 1
+    means a perfect link.</p>
+  <div class="scores">
+    <div class="key"><span>Real signs</span><span class="random">Random signs</span></div>
+    <div class="score">
+      <div>Price far below the estimate</div>
+      <div class="track"><span class="bar" style="left:2.5%;width:77.5%"></span><span class="dot random" style="left:2.5%"></span><span class="dot" style="left:80.0%"></span><span class="num" style="left:2.5%">−0.03</span><span class="num" style="left:80.0%">0.59</span></div>
+    </div>
+    <div class="score">
+      <div>Price almost equal to the estimate</div>
+      <div class="track"><span class="bar" style="left:5.0%;width:68.8%"></span><span class="dot random" style="left:5.0%"></span><span class="dot" style="left:73.8%"></span><span class="num" style="left:5.0%">−0.01</span><span class="num" style="left:73.8%">0.54</span></div>
+    </div>
+    <div class="score">
+      <div>Several awards to one supplier at once</div>
+      <div class="track"><span class="bar" style="left:11.2%;width:31.3%"></span><span class="dot random" style="left:11.2%"></span><span class="dot" style="left:42.5%"></span><span class="num" style="left:11.2%">0.04</span><span class="num" style="left:42.5%">0.29</span></div>
+    </div>
+    <div class="score">
+      <div>Awarded unusually fast</div>
+      <div class="track"><span class="bar" style="left:13.7%;width:23.8%"></span><span class="dot random" style="left:13.7%"></span><span class="dot" style="left:37.5%"></span><span class="num" style="left:13.7%">0.06</span><span class="num" style="left:37.5%">0.25</span></div>
+    </div>
+    <div class="score">
+      <div>One supplier dominates</div>
+      <div class="track"><span class="bar" style="left:57.5%;width:36.3%"></span><span class="dot random" style="left:57.5%"></span><span class="dot" style="left:93.8%"></span><span class="num" style="left:57.5%">0.41</span><span class="num" style="left:93.8%">0.70</span></div>
+    </div>
+  </div>
+  <p>The two price signs held up best. "One supplier dominates" has the highest score, but it is so rare that even random
+    signs score 0.41, so its result says much less than it seems to. Without the random comparison, it would have looked
+    like the strongest sign.</p>
+
+  <h2>The data</h2>
+  <p>The records come from <a href="https://data.open-contracting.org/en/publication/101">Indonesia Corruption Watch, through
+    the OCP Data Registry</a>. I started with 1.3 million tenders and kept those with a winner and usable prices and dates.
+    Supplier names needed matching, because the same company appears as "CV. Abadi Jaya" and "ABADI JAYA, CV".</p>
+  <p>A weekly job looks for new data, rebuilds the results and runs the tests. If the new data has lost more than 5% of the
+    contracts, it stops and keeps the old version.</p>
+
+  <h2>What it can't tell you</h2>
+  <ul>
+    <li><strong>Whether anything was corrupt.</strong> The test shows lasting habits, not their cause.</li>
+    <li><strong>How many companies bid</strong>, or what happened after the award. The data doesn't say.</li>
+    <li><strong>What is happening now.</strong> The latest contract is from November 2024, and about 45% of tenders from 2021
+      to 2023 have no winner recorded.</li>
+  </ul>
+  <p>I left out contracts from KPK because I have worked there. This is a personal project that uses only public data, and it
+    does not represent KPK.</p>
+</article></main>
+
+<footer><div class="wrap"><p><a href="../">Back to the home page</a></p></div></footer>
+</body>
+</html>

@@ -44,6 +44,9 @@ a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-ra
 .intro { padding-block: 3.5rem 4rem; }
 .intro p { font-size: 1.2rem; max-width: 56ch; margin-top: 1.4rem; }
 
+.intro .roles { color: var(--ink); font-weight: 600; }
+.intro .roles + p { margin-top: 0.8rem; }
+
 .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
 .button {
   display: inline-block; padding: 0.6rem 1.1rem; border-radius: 5px; border: 1px solid var(--ink);
